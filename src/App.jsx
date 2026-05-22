@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Login from './components/Login';
 
-const API_URL = 'http://localhost:3001/api';
+const API_URL = 'https://orquestador-backend.onrender.com/api';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -10,7 +10,6 @@ function App() {
   const [nuevoTitulo, setNuevoTitulo] = useState('');
   const [nuevaDescripcion, setNuevaDescripcion] = useState('');
 
-  // Cargar usuario guardado al iniciar
   useEffect(() => {
     const token = localStorage.getItem('token');
     const email = localStorage.getItem('email');
@@ -19,7 +18,6 @@ function App() {
     }
   }, []);
 
-  // Cargar requisitos cuando hay usuario
   useEffect(() => {
     if (user) {
       cargarRequisitos();
@@ -34,7 +32,6 @@ function App() {
         headers: { 'Authorization': `Bearer ${user.token}` }
       });
       if (response.status === 401) {
-        // Token expirado, cerrar sesión
         localStorage.removeItem('token');
         localStorage.removeItem('email');
         setUser(null);
@@ -80,7 +77,6 @@ function App() {
   };
 
   const handleLogin = (userData) => {
-    console.log('Login exitoso, guardando:', userData);
     localStorage.setItem('token', userData.token);
     localStorage.setItem('email', userData.email);
     setUser(userData);
@@ -99,7 +95,6 @@ function App() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#0f172a', padding: '20px' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
           <h1 style={{ color: 'white' }}>Orquestador de IAs</h1>
           <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
@@ -113,7 +108,6 @@ function App() {
           </div>
         </div>
 
-        {/* Formulario */}
         <div style={{ backgroundColor: '#1e293b', padding: '20px', borderRadius: '12px', marginBottom: '30px' }}>
           <h3 style={{ color: 'white', marginBottom: '15px' }}>Nuevo Requisito</h3>
           <form onSubmit={crearRequisito}>
@@ -141,7 +135,6 @@ function App() {
           </form>
         </div>
 
-        {/* Lista de requisitos */}
         <h3 style={{ color: 'white', marginBottom: '15px' }}>Mis Requisitos</h3>
         {loading && <p style={{ color: '#94a3b8' }}>Cargando...</p>}
         {!loading && requisitos.length === 0 && (
